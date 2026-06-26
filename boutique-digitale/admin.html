@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - DigiShop</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin-body">
+
+    <header class="admin-header">
+        <div class="logo">🛍️ <span>Digi</span>Shop <small style="font-size:0.6rem; color:#e94560;">ADMIN</small></div>
+        <nav>
+            <a href="index.html">🏠 Voir le site</a>
+            <a href="#" onclick="logoutAdmin()">🚪 Déconnexion</a>
+        </nav>
+    </header>
+
+    <!-- ÉCRAN DE CONNEXION -->
+    <div id="login-screen" class="login-container">
+        <div class="login-box">
+            <h2>🔐 Connexion Admin</h2>
+            <div class="form-group">
+                <label>Mot de passe :</label>
+                <input type="password" id="admin-password" placeholder="Entrez le mot de passe">
+            </div>
+            <button class="btn-submit" onclick="loginAdmin()">Se connecter</button>
+            <p style="text-align:center; margin-top:1rem; font-size:0.8rem; color:#999;">
+                Mot de passe par défaut : <strong>admin123</strong>
+            </p>
+            <div id="login-error" class="error-message"></div>
+        </div>
+    </div>
+
+    <!-- PANNEAU ADMIN -->
+    <div id="admin-panel" class="container" style="display:none;">
+
+        <!-- Onglets -->
+        <div class="admin-tabs">
+            <button class="admin-tab active" onclick="switchTab('produits')">📦 Produits</button>
+            <button class="admin-tab" onclick="switchTab('categories')">📂 Catégories</button>
+            <button class="admin-tab" onclick="switchTab('clients')">👥 Clients</button>
+            <button class="admin-tab" onclick="switchTab('promos')">📢 Promos & Pubs</button>
+            <button class="admin-tab" onclick="switchTab('reglages')">⚙️ Réglages</button>
+        </div>
+
+        <!-- Onglet PRODUITS -->
+        <div id="tab-produits" class="admin-tab-content active">
+            <div class="admin-grid">
+                <div class="admin-left">
+                    <div class="admin-card">
+                        <h3 id="form-title">➕ Ajouter un Produit</h3>
+                        <div class="form-group">
+                            <label>Nom * :</label>
+                            <input type="text" id="prod-name" placeholder="Ex: Guide Trading PDF">
+                        </div>
+                        <div class="form-group">
+                            <label>Catégorie :</label>
+                            <select id="prod-category"></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Description :</label>
+                            <textarea id="prod-desc" placeholder="Description..." rows="3"></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Prix (FCFA) * :</label>
+                                <input type="number" id="prod-price" placeholder="5000">
+                            </div>
+                            <div class="form-group">
+                                <label>Ancien prix :</label>
+                                <input type="number" id="prod-old-price" placeholder="10000">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Icône Emoji :</label>
+                                <input type="text" id="prod-icon" placeholder="📚" maxlength="2">
+                            </div>
+                            <div class="form-group">
+                                <label>Badge :</label>
+                                <select id="prod-badge">
+                                    <option value="">Aucun</option>
+                                    <option value="NOUVEAU">Nouveau</option>
+                                    <option value="PROMO">Promo</option>
+                                    <option value="BESTSELLER">Best-seller</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Lien Chariow * :</label>
+                            <input type="url" id="prod-link" placeholder="https://chariow.com/votre-lien">
+                        </div>
+                        <input type="hidden" id="edit-index" value="-1">
+                        <button class="btn-submit" onclick="saveProduct()">💾 Enregistrer</button>
+                        <button class="btn-cancel" id="btn-cancel-edit" style="display:none;" onclick="cancelEdit()">❌ Annuler</button>
+                    </div>
+                </div>
+                <div class="admin-right">
+                    <div class="admin-card">
+                        <h3>📋 Produits (<span id="product-count">0</span>)</h3>
+                        <div id="admin-products-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Onglet CATÉGORIES -->
+        <div id="tab-categories" class="admin-tab-content">
+            <div class="admin-grid">
+                <div class="admin-left">
+                    <div class="admin-card">
+                        <h3>➕ Ajouter une Catégorie</h3>
+                        <div class="form-group">
+                            <label>Nom :</label>
+                            <input type="text" id="cat-name" placeholder="Ex: Trading">
+                        </div>
+                        <div class="form-group">
+                            <label>Icône Emoji :</label>
+                            <input type="text" id="cat-icon" placeholder="📊" maxlength="2">
+                        </div>
+                        <button class="btn-submit" onclick="saveCategory()">💾 Enregistrer</button>
+                    </div>
+                </div>
+                <div class="admin-right">
+                    <div class="admin-card">
+                        <h3>📂 Catégories (<span id="category-count">0</span>)</h3>
+                        <div id="admin-categories-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Onglet CLIENTS -->
+        <div id="tab-clients" class="admin-tab-content">
+            <div class="admin-card">
+                <h3>👥 Clients Enregistrés (<span id="client-count">0</span>)</h3>
+                <div id="clients-list" style="max-height:400px; overflow-y:auto;"></div>
+                <div style="margin-top:1rem; display:flex; gap:1rem;">
+                    <button class="btn-submit" style="background:#1a1a2e;" onclick="exportClients()">📧 Exporter les emails</button>
+                    <button class="btn-submit" style="background:#ff4444;" onclick="clearAllClients()">🗑️ Vider la liste</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Onglet PROMOS & PUBS -->
+        <div id="tab-promos" class="admin-tab-content">
+            <div class="admin-grid">
+                <div class="admin-left">
+                    <div class="admin-card">
+                        <h3>📢 Bandeau Promo</h3>
+                        <div class="form-group">
+                            <label>Texte :</label>
+                            <input type="text" id="promo-text" placeholder="Ex: -50% sur tout !">
+                        </div>
+                        <div class="form-group">
+                            <label>Afficher ?</label>
+                            <select id="promo-active">
+                                <option value="true">✅ Oui</option>
+                                <option value="false">❌ Non</option>
+                            </select>
+                        </div>
+                        <button class="btn-submit" onclick="savePromo()">💾 Sauvegarder</button>
+                    </div>
+                </div>
+                <div class="admin-right">
+                    <div class="admin-card">
+                        <h3>📣 Bandeau Pub</h3>
+                        <div class="form-group">
+                            <label>Texte :</label>
+                            <input type="text" id="pub-text" placeholder="Ex: Découvrez ma formation !">
+                        </div>
+                        <div class="form-group">
+                            <label>Afficher ?</label>
+                            <select id="pub-active">
+                                <option value="true">✅ Oui</option>
+                                <option value="false">❌ Non</option>
+                            </select>
+                        </div>
+                        <button class="btn-submit" onclick="savePub()">💾 Sauvegarder</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Onglet RÉGLAGES -->
+        <div id="tab-reglages" class="admin-tab-content">
+            <div class="admin-card">
+                <h3>⚙️ Réglages du Site</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Nom de la boutique :</label>
+                        <input type="text" id="setting-site-name" placeholder="DigiShop">
+                    </div>
+                    <div class="form-group">
+                        <label>Couleur principale :</label>
+                        <input type="color" id="setting-primary-color" value="#e94560">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Message d'accueil :</label>
+                    <textarea id="setting-welcome-message" rows="2" placeholder="Bienvenue sur notre boutique de produits digitaux !"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Email de contact :</label>
+                        <input type="email" id="setting-contact-email" placeholder="contact@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Téléphone :</label>
+                        <input type="text" id="setting-phone" placeholder="+225 00 00 00 00">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Texte du footer :</label>
+                    <input type="text" id="setting-footer-text" placeholder="DigiShop - Tous droits réservés">
+                </div>
+                <button class="btn-submit" onclick="saveSettings()">💾 Sauvegarder les réglages</button>
+            </div>
+            <div class="admin-card" style="border:1px solid #ff4444; margin-top:1.5rem;">
+                <h3 style="color:#ff4444;">⚠️ Zone Dangereuse</h3>
+                <button class="btn-submit" style="background:#ff4444;" onclick="resetAllData()">🔄 Réinitialiser TOUT le site</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

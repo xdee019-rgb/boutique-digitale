@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détails - DigiShop</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- MODAL CONNEXION -->
+    <div id="login-modal" class="modal-overlay">
+        <div class="modal-box">
+            <span class="modal-close" onclick="closeLoginModal()">&times;</span>
+            <div style="text-align:center; font-size:3rem; margin-bottom:0.5rem;">👤</div>
+            <h2>Connectez-vous</h2>
+            <p style="color:#666; margin-bottom:1.5rem; text-align:center;">Connectez-vous pour acheter et laisser un avis</p>
+            <div class="form-group">
+                <label>Votre email :</label>
+                <input type="email" id="client-email" placeholder="exemple@email.com">
+            </div>
+            <button class="btn-submit" onclick="clientLogin()">🚀 Se connecter</button>
+            <p style="text-align:center; margin-top:1rem; font-size:0.8rem; color:#999;">
+                <a href="#" onclick="skipLogin()" style="color:#999;">Continuer sans me connecter</a>
+            </p>
+            <div id="login-error" class="error-message"></div>
+        </div>
+    </div>
+
+    <!-- BANDEAU CLIENT -->
+    <div id="client-banner" style="display:none; background:#4CAF50; color:white; text-align:center; padding:8px; font-size:0.9rem;">
+        ✅ Connecté : <span id="client-banner-email"></span>
+        <a href="#" onclick="clientLogout()" style="color:#fff; text-decoration:underline; margin-left:15px;">Déconnexion</a>
+    </div>
+
+    <div id="promo-banner"></div>
+    
+    <header>
+        <div class="logo" id="site-logo">🛍️ <span>Digi</span>Shop</div>
+        <nav>
+            <a href="index.html">🏠 Accueil</a>
+            <a href="index.html">Produits</a>
+            <a href="#" onclick="openLoginModal()" id="nav-login-btn">🔐 Connexion</a>
+            <a href="admin.html" class="admin-nav-link">Admin</a>
+        </nav>
+    </header>
+
+    <div id="pub-banner"></div>
+
+    <div class="container" style="margin-top:1rem;">
+        <a href="index.html" style="color:#e94560;">← Retour à la boutique</a>
+    </div>
+
+    <main class="container" id="product-details">
+        <div id="loading" style="text-align:center; padding:4rem;">
+            <p style="font-size:3rem;">⏳</p>
+            <p>Chargement...</p>
+        </div>
+    </main>
+
+    <section class="container" id="related-products" style="display:none;">
+        <h2 class="section-title">🔗 Vous pourriez aussi aimer</h2>
+        <div class="products-grid" id="related-container"></div>
+    </section>
+
+    <footer>
+        <p>© <span id="current-year"></span> <span id="footer-name">DigiShop</span> - Tous droits réservés</p>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/product-detail.js"></script>
+</body>
+</html>

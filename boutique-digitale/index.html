@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DigiShop - Produits Numériques</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- MODAL CONNEXION CLIENT -->
+    <div id="login-modal" class="modal-overlay">
+        <div class="modal-box">
+            <span class="modal-close" onclick="closeLoginModal()">&times;</span>
+            <div style="text-align:center; font-size:3rem; margin-bottom:0.5rem;">👤</div>
+            <h2>Créez votre compte gratuit</h2>
+            <p style="color:#666; margin-bottom:1.5rem; text-align:center;">Entrez votre email pour accéder à toutes les fonctionnalités</p>
+            <div class="form-group">
+                <label>Votre email :</label>
+                <input type="email" id="client-email" placeholder="exemple@email.com">
+            </div>
+            <button class="btn-submit" onclick="clientLogin()">🚀 S'inscrire / Se connecter</button>
+            <p style="text-align:center; margin-top:1rem; font-size:0.8rem; color:#999;">
+                <a href="#" onclick="skipLogin()" style="color:#999;">Continuer sans m'inscrire (limité)</a>
+            </p>
+            <div id="login-error" class="error-message"></div>
+        </div>
+    </div>
+
+    <!-- BANDEAU CLIENT CONNECTÉ -->
+    <div id="client-banner" style="display:none; background:#4CAF50; color:white; text-align:center; padding:8px; font-size:0.9rem;">
+        ✅ Connecté : <span id="client-banner-email"></span>
+        <a href="#" onclick="clientLogout()" style="color:#fff; text-decoration:underline; margin-left:15px;">Se déconnecter</a>
+    </div>
+
+    <!-- BANDEAU PROMO -->
+    <div id="promo-banner"></div>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo" id="site-logo">🛍️ <span>Digi</span>Shop</div>
+        <nav>
+            <a href="#" onclick="scrollToProducts()">Produits</a>
+            <a href="#" onclick="scrollToCategories()">Catégories</a>
+            <a href="#" onclick="openLoginModal()" id="nav-login-btn">🔐 Connexion</a>
+            <a href="admin.html" class="admin-nav-link">Admin</a>
+        </nav>
+    </header>
+
+    <!-- MESSAGE D'ACCUEIL -->
+    <div id="welcome-message" class="container" style="text-align:center; padding:2rem 1rem 0;"></div>
+
+    <!-- BANNIÈRE PUB -->
+    <div id="pub-banner"></div>
+
+    <!-- SECTION CATÉGORIES -->
+    <div class="container" id="categories-section">
+        <div id="categories-container" style="display:flex; gap:1rem; flex-wrap:wrap; justify-content:center; margin-bottom:2rem;"></div>
+    </div>
+
+    <!-- SECTION PRODUITS -->
+    <main class="container" id="products-section">
+        <h2 class="section-title" id="products-title">🚀 Tous les Produits</h2>
+        
+        <div class="search-bar">
+            <input type="text" id="search-input" placeholder="🔍 Rechercher un produit..." onkeyup="filterProducts()">
+            <select id="sort-select" onchange="sortProducts()">
+                <option value="default">Trier par</option>
+                <option value="price-asc">Prix croissant</option>
+                <option value="price-desc">Prix décroissant</option>
+                <option value="name">Nom</option>
+                <option value="newest">Plus récents</option>
+            </select>
+            <select id="category-filter" onchange="filterByCategory()">
+                <option value="all">Toutes les catégories</option>
+            </select>
+        </div>
+
+        <div class="products-grid" id="products-container"></div>
+        <div id="no-results" style="display:none; text-align:center; padding:3rem; color:#999;">
+            <p style="font-size:3rem;">🔍</p>
+            <p>Aucun produit trouvé.</p>
+        </div>
+    </main>
+
+    <footer>
+        <p>© <span id="current-year"></span> <span id="footer-name">DigiShop</span> - Tous droits réservés</p>
+        <p><a href="admin.html">Administration</a></p>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/public.js"></script>
+</body>
+</html>
